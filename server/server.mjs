@@ -14,6 +14,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { createApi, readConfig } from './api.mjs';
 import { createCensus } from './census.mjs';
+import { createFeedback } from './feedback.mjs';
 
 const portFlag = process.argv.indexOf('--port');
 const PORT = Number(portFlag > -1 ? process.argv[portFlag + 1] : (process.env.PORT ?? 8080));
@@ -62,6 +63,8 @@ const SECURITY_HEADERS = {
 const config = readConfig(process.env);
 const api = createApi(config);
 const census = createCensus({ target: config.census, site: 'atrium' });
+// The feedback button's script and its reports, relayed to Dashboard (server/feedback.mjs).
+const feedback = createFeedback({ target: config.dashboard, site: 'atrium' });
 if ((config.auth.team || config.auth.aud) && (config.auth.secret?.length ?? 0) < 32) {
   console.warn('Sign-in stays off: ATRIUM_SESSION_SECRET must be at least 32 characters.');
 }
@@ -158,6 +161,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (await census(req, res)) return;
+    if (await feedback(req, res)) return;
     if (await api(req, res)) return;
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405).end();

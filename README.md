@@ -118,7 +118,7 @@ Like the other apps:
 | `ATRIUM_AALE` | `https://aale-spiele.ewolution.cloud` | Where Aale Spiele's games are read (`/games.json`: the ones Dashboard leaves on, with their drawings) |
 | `ATRIUM_CANTINA_OUTLET` | `4` | The canteen outlet on the tile (4 = Kochwerk Elbe) |
 | `ATRIUM_CENSUS` | off | Census's ingest origin, `http://census:4901` on the NAS |
-| `DASHBOARD_URL` | off | Dashboard's apps' port, `http://dashboard:8081` on the NAS: the wall's layout, and the language and theme a device that hasn't picked starts from (the family's, or Atrium's own). Off or down: the built-in ones, as before |
+| `DASHBOARD_URL` | off | Dashboard's apps' port, `http://dashboard:8081` on the NAS: the wall's layout, the language and theme a device that hasn't picked starts from (the family's, or Atrium's own), and the feedback button's relay (`server/feedback.mjs`). Off or down: the built-in ones, as before |
 | `ATRIUM_ACCESS_TEAM` | off | Cloudflare Access team domain, for sign-in |
 | `ATRIUM_ACCESS_AUD` | off | The Access application's AUD tag |
 | `ATRIUM_SESSION_SECRET` | off | Signs the session cookie; at least 32 characters |

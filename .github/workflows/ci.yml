@@ -60,6 +60,10 @@ jobs:
           # The Census forwarder is wired in; without ATRIUM_CENSUS it answers locally.
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5499/_e.js)" = 200
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST --data '{}' http://127.0.0.1:5499/_e)" = 204
+          # The feedback forwarder too: without Dashboard an empty script, and a report has nowhere to go.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5499/_f.js)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' --data '{}' http://127.0.0.1:5499/_f)" = 503
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST --data 'x' http://127.0.0.1:5499/_f)" = 415
           # Without Dashboard: the built-in wall, Clinch in its corner, and no owner app in a guest's layout.
           curl -sf http://127.0.0.1:5499/api/apps | grep -q '"wall":{"wide":{"columns":12,"web":{"clinch":\[1,1,6,3\]'
           # The page carries the built-in language and theme, and only those (the wall names the owner's
