@@ -33,7 +33,7 @@
   import Census from './viz/Census.svelte';
   import Folio from './viz/Folio.svelte';
   import Dashboard from './viz/Dashboard.svelte';
-  import Seriatim from './viz/Seriatim.svelte';
+  import Continuum from './viz/Continuum.svelte';
   import Generic from './viz/Generic.svelte';
 
   let { app, awake = false }: { app: App; awake?: boolean } = $props();
@@ -87,8 +87,8 @@
   <Linea {awake} />
 {:else if app.slug === 'wichtle'}
   <Wichtle {awake} />
-{:else if app.slug === 'seriatim'}
-  <Seriatim {awake} />
+{:else if app.slug === 'continuum'}
+  <Continuum {awake} />
 {:else if app.slug === 'verso'}
   <Verso {awake} />
 {:else if app.slug === 'encore'}

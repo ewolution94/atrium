@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Seriatim's shelf: the posters of the shows someone follows, drawn like the app's own (a moon over
+  // Continuum's shelf: the posters of the shows someone follows, drawn like the app's own (a moon over
   // two hills, each in its night colours), with the season's ticks under each, the watched ones in
   // the marquee's amber. Hovering is an evening of watching: the next tick lights under one poster
   // after another, and each poster's moon climbs as its tick comes on. The app's page plays it once

@@ -52,7 +52,7 @@ test('a guest sees the twelve public apps and the private ones, with status and 
   assert.equal(doc.viewer, null);
   assert.deepEqual(
     doc.apps.map((a) => a.slug),
-    ['clinch', 'planum', 'pulse', 'cantina', 'axioma', 'fermata', 'aale-spiele', 'tcgsl', 'schaetzle', 'vollmond', 'kritzle', 'cdnms', 'stichle', 'stammtisch', 'wuerfle', 'yksi', 'skibbo', 'randomiser', 'curveextreme', 'pokeproxy', 'pitcher', 'fundus', 'linea', 'wichtle', 'seriatim', 'verso', 'encore', 'werkling'],
+    ['clinch', 'planum', 'pulse', 'cantina', 'axioma', 'fermata', 'aale-spiele', 'tcgsl', 'schaetzle', 'vollmond', 'kritzle', 'cdnms', 'stichle', 'stammtisch', 'wuerfle', 'yksi', 'skibbo', 'randomiser', 'curveextreme', 'pokeproxy', 'pitcher', 'fundus', 'linea', 'wichtle', 'continuum', 'verso', 'encore', 'werkling'],
   );
   assert.equal(doc.status.overall, 'operational');
 
@@ -64,7 +64,7 @@ test('a guest sees the twelve public apps and the private ones, with status and 
   assert.equal(by.clinch.tile.conferences[0].seeds[0].abbr, 'KC');
   assert.equal(by.cantina.tile.dish.photo, '/api/cantina/photo?d=249312');
   assert.equal(by.pulse.status.state, 'operational');
-  // Aale Spiele, TCGSL, Schätzle, Vollmond, Kritzle, CDNMS, Stichle, Stammtisch, Würfle, Yksi, Skibbo, Randomiser, CurveExtreme, PokeProxy, Pitcher, Fundus, Linea, Wichtle, Seriatim, Verso, Encore and Werkling count towards Pulse's total, but the fixture predates their checks: no status yet.
+  // Aale Spiele, TCGSL, Schätzle, Vollmond, Kritzle, CDNMS, Stichle, Stammtisch, Würfle, Yksi, Skibbo, Randomiser, CurveExtreme, PokeProxy, Pitcher, Fundus, Linea, Wichtle, Continuum, Verso, Encore and Werkling count towards Pulse's total, but the fixture predates their checks: no status yet.
   assert.equal(by.pulse.tile.of, 27);
   assert.equal(by.pulse.tile.up, 5);
   assert.equal(by['aale-spiele'].status, null);

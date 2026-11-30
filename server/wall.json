@@ -26,7 +26,7 @@
       "fundus": [1, 12, 6, 1],
       "linea": [7, 12, 6, 1],
       "wichtle": [1, 13, 12, 1],
-      "seriatim": [1, 14, 12, 1]
+      "continuum": [1, 14, 12, 1]
     },
     "private": {
       "verso": [1, 1, 6, 2],
@@ -66,7 +66,7 @@
       "fundus": [1, 26, 6, 1],
       "linea": [1, 27, 6, 1],
       "wichtle": [1, 28, 6, 1],
-      "seriatim": [1, 29, 6, 1]
+      "continuum": [1, 29, 6, 1]
     },
     "private": {
       "verso": [1, 1, 6, 2],

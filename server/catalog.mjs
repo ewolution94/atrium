@@ -551,12 +551,12 @@ export const APPS = [
   // --- Private: shown to everyone, usable by invited people only. -------------------------
   // Not on the landing, so the texts restate the README.
   {
-    slug: 'seriatim',
-    name: 'Seriatim',
+    slug: 'continuum',
+    name: 'Continuum',
     audience: 'public',
-    host: 'seriatim.ewolution.cloud',
-    pulse: 'seriatim',
-    repo: 'https://github.com/ewolution94/seriatim',
+    host: 'continuum.ewolution.cloud',
+    pulse: 'continuum',
+    repo: 'https://github.com/ewolution94/continuum',
     writeup: null,
     stack: 'Svelte · Node · SQLite',
     since: 2026,
