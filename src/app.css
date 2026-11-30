@@ -111,6 +111,11 @@
   --ewo-accent: light-dark(#b24a00, #ffa14d);
   --ewo-accent-2: light-dark(#2f5fb3, #8fb1f2);
 }
+[data-ewo-project='seriatim'] {
+  /* Folio's --ewo-project-seriatim pair: the marquee's amber over a night cinema, and the blue of a screen in the dark. */
+  --ewo-accent: light-dark(#9c4f12, #f4a259);
+  --ewo-accent-2: light-dark(#2f4f91, #93b4ff);
+}
 [data-ewo-project='tcgsl'] {
   /* Folio's --ewo-project-tcgsl pair: foil gold and the holo teal of its set symbol. */
   --ewo-accent: light-dark(#8a6200, #f2c14e);

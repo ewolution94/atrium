@@ -551,6 +551,27 @@ export const APPS = [
   // --- Private: shown to everyone, usable by invited people only. -------------------------
   // Not on the landing, so the texts restate the README.
   {
+    slug: 'seriatim',
+    name: 'Seriatim',
+    audience: 'public',
+    host: 'seriatim.ewolution.cloud',
+    pulse: 'seriatim',
+    repo: 'https://github.com/ewolution94/seriatim',
+    writeup: null,
+    stack: 'Svelte · Node · SQLite',
+    since: 2026,
+    text: {
+      en: {
+        line: 'The series you watch, one tick at a time: the next episode on top of a deck of posters, every episode a tick with its date.',
+        desc: 'Up next is a deck of posters: the next episode of the show you watched last, with its time and the season’s ticks, turned over with Watched and sent to the back with Later. Every episode is a tick with its date: a tap for today, a hold for another day or everything up to here, and a rewatch lays a second run on top. Watching, Waiting, Want and Done follow from the ticks, your streaming services sit on every show, and summaries of episodes you haven’t seen stay hidden until a tap. One notification in the morning brings what came out the day before. Accounts are by invite, signed in with a passkey instead of a password.',
+      },
+      de: {
+        line: 'Die Serien, die du schaust, ein Häkchen nach dem anderen: die nächste Folge oben auf einem Stapel Poster, jede Folge ein Häkchen mit Datum.',
+        desc: 'Als Nächstes ist ein Stapel Poster: die nächste Folge der zuletzt geschauten Serie, mit Uhrzeit und den Häkchen der Staffel, umgedreht mit Gesehen und mit Später nach hinten gelegt. Jede Folge ist ein Häkchen mit Datum: Tippen für heute, Halten für einen anderen Tag oder alles bis hier, und wer noch einmal schaut, legt einen zweiten Durchgang darüber. Läuft, Wartet, Merkliste und Durch ergeben sich aus den Häkchen, die eigenen Streamingdienste stehen an jeder Serie, und Inhalte ungesehener Folgen bleiben bis zum Tippen verborgen. Eine Benachrichtigung am Morgen bringt, was am Vortag erschienen ist. Konten gibt es nur mit Einladung, angemeldet mit einem Passkey statt eines Passworts.',
+      },
+    },
+  },
+  {
     slug: 'verso',
     name: 'Verso',
     audience: 'private',
