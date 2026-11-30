@@ -9,6 +9,7 @@
 
   const groups = $derived([
     { label: null, apps: apps.filter((a) => a.audience === 'public') },
+    { label: t('private'), apps: apps.filter((a) => a.audience === 'private') },
     { label: t('yours'), apps: apps.filter((a) => a.audience === 'owner') },
   ]);
 
