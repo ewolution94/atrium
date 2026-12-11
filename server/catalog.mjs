@@ -557,17 +557,17 @@ export const APPS = [
     host: 'continuum.ewolution.cloud',
     pulse: 'continuum',
     repo: 'https://github.com/ewolution94/continuum',
-    writeup: null,
-    stack: 'Svelte · Node · SQLite',
+    writeup: '/continuum/',
+    stack: 'Svelte · Node',
     since: 2026,
     text: {
       en: {
-        line: 'The series you watch, one tick at a time: the next episode on top of a deck of posters, every episode a tick with its date.',
-        desc: 'Up next is a deck of posters: the next episode of the show you watched last, with its time and the season’s ticks, turned over with Watched and sent to the back with Later. Every episode is a tick with its date: a tap for today, a hold for another day or everything up to here, and a rewatch lays a second run on top. Watching, Waiting, Want and Done follow from the ticks, your streaming services sit on every show, and summaries of episodes you haven’t seen stay hidden until a tap. One notification in the morning brings what came out the day before. Accounts are by invite, signed in with a passkey instead of a password.',
+        line: 'The series you watch, one tick at a time: up next as a deck of posters, every episode a tick with its date, by invite.',
+        desc: 'Up next is a deck of posters: the top card is the next episode of the show you watched last, with the season’s ticks. Watched, or a swipe to the right, turns it over to the next one; Later sends the show to the back. Every episode is a tick with its date: a tap for today, a long press for another day or everything up to here, a drag to tick several, and a rewatch stacks a second run on top. The lists follow from the ticks, your streaming services sit on every show, and an episode you haven’t seen keeps its summary sealed until you tap. One notification in the morning says what came out the day before. Accounts start with an invite: a first name and a passkey, no password and no email. The shows come from TMDB through the server, so the browser never talks to it.',
       },
       de: {
-        line: 'Die Serien, die du schaust, ein Häkchen nach dem anderen: die nächste Folge oben auf einem Stapel Poster, jede Folge ein Häkchen mit Datum.',
-        desc: 'Als Nächstes ist ein Stapel Poster: die nächste Folge der zuletzt geschauten Serie, mit Uhrzeit und den Häkchen der Staffel, umgedreht mit Gesehen und mit Später nach hinten gelegt. Jede Folge ist ein Häkchen mit Datum: Tippen für heute, Halten für einen anderen Tag oder alles bis hier, und wer noch einmal schaut, legt einen zweiten Durchgang darüber. Läuft, Wartet, Merkliste und Durch ergeben sich aus den Häkchen, die eigenen Streamingdienste stehen an jeder Serie, und Inhalte ungesehener Folgen bleiben bis zum Tippen verborgen. Eine Benachrichtigung am Morgen bringt, was am Vortag erschienen ist. Konten gibt es nur mit Einladung, angemeldet mit einem Passkey statt eines Passworts.',
+        line: 'Die Serien, die man schaut, ein Haken nach dem anderen: „Als Nächstes“ als Stapel Poster, jede Folge ein Haken mit Datum, mit Einladung.',
+        desc: '„Als Nächstes“ ist ein Stapel Poster: Die oberste Karte ist die nächste Folge der Serie, die man zuletzt geschaut hat, mit den Haken der Staffel. „Gesehen“ oder ein Wisch nach rechts dreht sie zur nächsten um; „Später“ schickt die Serie ans Ende. Jede Folge ist ein Haken mit Datum: Tippen für heute, lange drücken für einen anderen Tag oder alles bis hierhin, ziehen für mehrere, und wer noch einmal schaut, legt eine zweite Reihe darüber. Die Listen ergeben sich aus den Haken, die eigenen Streamingdienste stehen an jeder Serie, und eine Folge, die man noch nicht gesehen hat, hält ihre Inhaltsangabe versiegelt, bis man tippt. Eine Benachrichtigung am Morgen sagt, was am Vortag erschienen ist. Konten beginnen mit einer Einladung: ein Vorname und ein Passkey, kein Passwort und keine E-Mail. Die Serien kommen von TMDB über den Server, so spricht der Browser nie mit TMDB.',
       },
     },
   },
