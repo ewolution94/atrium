@@ -639,6 +639,28 @@ export const APPS = [
     },
   },
 
+  {
+    slug: 'arcanum',
+    name: 'Arcanum',
+    audience: 'private',
+    host: 'arcanum.ewolution.cloud',
+    pulse: 'arcanum',
+    repo: 'https://github.com/ewolution94/arcanum',
+    writeup: null,
+    stack: 'Svelte · Node · SQLite',
+    since: 2026,
+    text: {
+      en: {
+        line: 'Send a password once: the link opens a single time, and the key never reaches the server.',
+        desc: 'For handing over a credential without leaving it in a chat. The browser locks the secret before it goes anywhere, and the key rides in the link after the #, the one part of a web address a browser never sends to a server. The first open hands the secret over and deletes it in the same step, so a second open finds nothing — which is how you can tell nobody read it before your reader did. An optional passphrase, sent another way, makes a second half of the key. Making a secret is for the owner; opening one needs nothing but the link.',
+      },
+      de: {
+        line: 'Ein Passwort einmal verschicken: Der Link öffnet genau einmal, und der Schlüssel erreicht den Server nie.',
+        desc: 'Um ein Passwort zu übergeben, ohne es im Chat stehen zu lassen. Der Browser verschließt das Geheimnis, bevor es irgendwohin geht, und der Schlüssel reist im Link hinter dem # — dem einen Teil einer Adresse, den ein Browser nie an einen Server schickt. Das erste Öffnen gibt das Geheimnis heraus und löscht es im selben Schritt, ein zweites findet nichts — daran sieht man, dass vorher niemand drin war. Eine Passphrase, auf einem anderen Weg geschickt, bildet eine zweite Hälfte des Schlüssels. Anlegen darf nur die Betreiberin; zum Öffnen reicht der Link.',
+      },
+    },
+  },
+
   // --- Only for the owner, once sign-in is set up (auth.mjs). ------------------------------
   {
     slug: 'census',
