@@ -112,7 +112,9 @@ export const APPS = [
   {
     slug: 'axioma',
     name: 'Axioma',
-    audience: 'public',
+    // Behind Cloudflare Access since 2026-12-16 (plans/threat-model.md in the workspace), so its
+    // tile belongs in the Private group: the link leads to a sign-in, not to the app.
+    audience: 'private',
     host: 'axioma.ewolution.cloud',
     pulse: 'axioma',
     repo: null,
@@ -122,11 +124,11 @@ export const APPS = [
     text: {
       en: {
         line: 'A Pokémon card collection with its own Cardmarket price scraper',
-        desc: 'It finds each card’s Cardmarket page and reads real listings with the country and condition filters you’d actually use, falling back through sensible tiers instead of leaving blanks. Every price it sees goes into a ledger, so each card carries its own history. Portfolios, analytics and two-page binder spreads sit on top.',
+        desc: 'It finds each card’s Cardmarket page and reads real listings with the country and condition filters you’d actually use, falling back through sensible tiers instead of leaving blanks. Every price it sees goes into a ledger, so each card carries its own history. Portfolios, analytics and two-page binder spreads sit on top. It’s one person’s collection, so the link leads to a sign-in.',
       },
       de: {
         line: 'Eine Pokémon-Kartensammlung mit eigenem Cardmarket-Preis-Scraper',
-        desc: 'Für jede Karte findet es die Cardmarket-Seite und liest echte Angebote mit den Länder- und Zustandsfiltern, die man tatsächlich nutzen würde, mit sinnvollen Ausweichstufen statt leerer Felder. Jeder gesehene Preis landet in einem Verlauf, sodass jede Karte ihre eigene Preisgeschichte hat. Darauf aufbauend: Portfolios, Auswertungen und doppelseitige Binder-Ansichten.',
+        desc: 'Für jede Karte findet es die Cardmarket-Seite und liest echte Angebote mit den Länder- und Zustandsfiltern, die man tatsächlich nutzen würde, mit sinnvollen Ausweichstufen statt leerer Felder. Jeder gesehene Preis landet in einem Verlauf, sodass jede Karte ihre eigene Preisgeschichte hat. Darauf aufbauend: Portfolios, Auswertungen und doppelseitige Binder-Ansichten. Es ist die Sammlung eines Einzelnen, deshalb führt der Link zu einer Anmeldung.',
       },
     },
   },
