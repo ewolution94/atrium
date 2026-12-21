@@ -550,8 +550,6 @@ export const APPS = [
     },
   },
 
-  // --- Private: shown to everyone, usable by invited people only. -------------------------
-  // Not on the landing, so the texts restate the README.
   {
     slug: 'continuum',
     name: 'Continuum',
@@ -573,6 +571,30 @@ export const APPS = [
       },
     },
   },
+  {
+    slug: 'taeterle',
+    name: 'Täterle',
+    audience: 'public',
+    host: 'taeterle.ewolution.cloud',
+    pulse: 'taeterle',
+    repo: 'https://github.com/ewolution94/taeterle',
+    writeup: '/taeterle/',
+    stack: 'Svelte · Node',
+    since: 2026,
+    text: {
+      en: {
+        line: 'Murder-mystery sudoku: seven people, one floor plan, and the one left alone with the victim did it.',
+        desc: 'Everybody who was in the building stood in exactly one row and one column of the floor plan, and nobody stood on the furniture. Their statements are all true — the room someone was in, who stood beside the stove, how many shared the library, how far apart two of them were — and together they allow exactly one arrangement. Place everyone, and the answer falls out of it: whoever was alone with the victim in a room did it. Marks rule squares out as you go, a case can be put down and picked up later, and the assist lights the squares a person could still stand on until the cases get hard. The 240 cases ship with the app and were each proved to have one answer; how hard a case is was measured by a solver that reasons the way a person does, so hard means hard to think through, not slow to compute. One case is the same for everybody each day.',
+      },
+      de: {
+        line: 'Mord-Sudoku: sieben Personen, ein Grundriss, und wer mit dem Opfer allein war, war es.',
+        desc: 'Alle, die im Haus waren, standen in genau einer Zeile und genau einer Spalte des Grundrisses, und niemand stand auf einem Möbelstück. Ihre Aussagen stimmen alle — in welchem Raum jemand war, wer neben dem Herd stand, zu wievielt man in der Bibliothek war, wie weit zwei auseinander waren — und zusammen lassen sie genau eine Anordnung zu. Wer alle setzt, hat die Antwort: Wer mit dem Opfer allein in einem Raum war, war es. Markierungen schließen Felder unterwegs aus, ein Fall lässt sich weglegen und später weiterspielen, und die Hilfe leuchtet die Felder aus, auf denen jemand noch stehen könnte, bis die Fälle schwer werden. Die 240 Fälle liegen in der App und haben nachweislich je genau eine Lösung; wie schwer einer ist, hat ein Löser gemessen, der denkt wie ein Mensch — schwer heißt also schwer zu denken, nicht lange zu rechnen. Ein Fall ist jeden Tag für alle derselbe.',
+      },
+    },
+  },
+
+  // --- Private: shown to everyone, usable by invited people only. -------------------------
+  // Not on the landing, so the texts restate the README.
   {
     slug: 'verso',
     name: 'Verso',

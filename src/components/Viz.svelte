@@ -34,6 +34,7 @@
   import Folio from './viz/Folio.svelte';
   import Dashboard from './viz/Dashboard.svelte';
   import Continuum from './viz/Continuum.svelte';
+  import Taeterle from './viz/Taeterle.svelte';
   import Generic from './viz/Generic.svelte';
 
   let { app, awake = false }: { app: App; awake?: boolean } = $props();
@@ -89,6 +90,8 @@
   <Wichtle {awake} />
 {:else if app.slug === 'continuum'}
   <Continuum {awake} />
+{:else if app.slug === 'taeterle'}
+  <Taeterle {awake} />
 {:else if app.slug === 'verso'}
   <Verso {awake} />
 {:else if app.slug === 'encore'}

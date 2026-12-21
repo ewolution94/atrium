@@ -116,6 +116,11 @@
   --ewo-accent: light-dark(#9c4f12, #f4a259);
   --ewo-accent-2: light-dark(#2f4f91, #93b4ff);
 }
+[data-ewo-project='taeterle'] {
+  /* Folio's --ewo-project-taeterle pair: the red correction pencil on an architect's plan, and the biro blue beside it. */
+  --ewo-accent: light-dark(#ad3320, #ef8873);
+  --ewo-accent-2: light-dark(#2f5d7c, #8fb6cf);
+}
 [data-ewo-project='tcgsl'] {
   /* Folio's --ewo-project-tcgsl pair: foil gold and the holo teal of its set symbol. */
   --ewo-accent: light-dark(#8a6200, #f2c14e);
