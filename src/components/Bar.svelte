@@ -66,7 +66,9 @@
     align-items: center;
     gap: 16px;
     height: var(--bar-h);
-    padding: 0 var(--gutter);
+    /* On a wide monitor the mark and the tools end where the wall does (main: --page, with --gutter
+       inside); the bar's ground and line still run edge to edge. */
+    padding: 0 calc(max(0px, (100% - var(--page)) / 2) + var(--gutter));
     background: color-mix(in oklab, var(--ewo-bg) 92%, transparent);
     border-bottom: 1px solid transparent;
   }
