@@ -42,6 +42,8 @@ const text = (en, de) => ({ en, de });
 export const MANIFEST = {
   app: 'atrium',
   version: 1,
+  // The words for update notices, one draft per release note (tests/notices.test.mjs).
+  notices: [],
   settings: {
     wall: {
       type: 'layout',
