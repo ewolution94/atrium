@@ -126,6 +126,11 @@
   --ewo-accent: light-dark(#b93c0f, #ff8a5f);
   --ewo-accent-2: light-dark(#8a6200, #ffc83d);
 }
+[data-ewo-project='rewind'] {
+  /* Folio's --ewo-project-rewind pair: its icon's ice blue and the orange edge. */
+  --ewo-accent: light-dark(#1f6a8c, #a4c8df);
+  --ewo-accent-2: light-dark(#c8401f, #ff7d60);
+}
 [data-ewo-project='tcgsl'] {
   /* Folio's --ewo-project-tcgsl pair: foil gold and the holo teal of its set symbol. */
   --ewo-accent: light-dark(#8a6200, #f2c14e);

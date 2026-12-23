@@ -36,6 +36,7 @@
   import Continuum from './viz/Continuum.svelte';
   import Taeterle from './viz/Taeterle.svelte';
   import Mememaker from './viz/Mememaker.svelte';
+  import Rewind from './viz/Rewind.svelte';
   import Generic from './viz/Generic.svelte';
 
   let { app, awake = false }: { app: App; awake?: boolean } = $props();
@@ -95,6 +96,8 @@
   <Taeterle {awake} />
 {:else if app.slug === 'mememaker'}
   <Mememaker {awake} />
+{:else if app.slug === 'rewind'}
+  <Rewind {awake} />
 {:else if app.slug === 'verso'}
   <Verso {awake} />
 {:else if app.slug === 'encore'}

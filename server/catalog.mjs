@@ -615,6 +615,27 @@ export const APPS = [
     },
   },
 
+  {
+    slug: 'rewind',
+    name: 'Rewind',
+    audience: 'public',
+    host: 'rewind.ewolution.cloud',
+    pulse: 'rewind',
+    repo: 'https://github.com/ewolution94/rewind',
+    stack: 'Svelte · Node',
+    since: 2026,
+    text: {
+      en: {
+        line: 'How these projects looked on their way to today: real old versions on a ruler of dates.',
+        desc: 'Drag the ruler and an app goes back in time, from the version online today to the first one that ran. Stop between two dates and the old screen and the new one share the picture, with the edge between them under your finger. The versions aren’t mock-ups: each one was rebuilt from its Git history, started and photographed, on a desktop and on a phone. It begins with Planum, ewolution.cloud, Clinch and Axioma.',
+      },
+      de: {
+        line: 'Wie diese Projekte auf dem Weg bis heute aussahen: echte alte Versionen auf einem Lineal aus Datumsangaben.',
+        desc: 'Am Lineal ziehen, und eine App geht zurück in der Zeit, von der Version, die heute online ist, bis zur ersten, die lief. Zwischen zwei Daten teilen sich der alte und der neue Bildschirm das Bild, mit der Kante dazwischen direkt unter dem Finger. Die Versionen sind keine Nachbauten: Jede wurde aus der Git-Geschichte neu gebaut, gestartet und fotografiert, am Desktop und auf dem Handy. Den Anfang machen Planum, ewolution.cloud, Clinch und Axioma.',
+      },
+    },
+  },
+
   // --- Private: shown to everyone, usable by invited people only. -------------------------
   // Not on the landing, so the texts restate the README.
   {
