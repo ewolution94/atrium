@@ -593,6 +593,27 @@ export const APPS = [
     },
   },
 
+  {
+    slug: 'mememaker',
+    name: 'Mememaker',
+    audience: 'public',
+    host: 'mememaker.ewolution.cloud',
+    pulse: 'mememaker',
+    repo: 'https://github.com/ewolution94/mememaker',
+    stack: 'Svelte · Node',
+    since: 2026,
+    text: {
+      en: {
+        line: 'A meme maker that runs on your device: 213 well-known templates, your own pictures, stickers and a pen, and nothing you make is uploaded.',
+        desc: 'The home is a deck of cards: swipe through the templates, put a heart on the ones you like, and tap a card to write on it. The letters are always as large as their box allows, and there is room for stickers, drawings, your own pictures and a strip of white space above or below. The result is saved as a PNG or a JPG, with no account and no watermark; on a phone it goes to the share sheet. The templates load from imgflip in the browser, and a pasted link brings in any other one from there. Your own pictures and finished memes stay in the browser. Five themes, each light and dark, and a template you’ve seen once is there offline too.',
+      },
+      de: {
+        line: 'Memes machen auf dem eigenen Gerät: 213 bekannte Vorlagen, eigene Bilder, Sticker und ein Stift, und nichts davon wird hochgeladen.',
+        desc: 'Die Startseite ist ein Kartenstapel: durch die Vorlagen wischen, ein Herz auf die liebsten setzen und eine Karte antippen, um darauf zu schreiben. Die Buchstaben sind immer so groß, wie ihr Feld es zulässt, dazu kommen Sticker, Zeichnungen, eigene Bilder und ein weißer Streifen darüber oder darunter. Gespeichert wird als PNG oder JPG, ohne Konto und ohne Wasserzeichen; auf dem Handy geht das Meme direkt ins Teilen-Menü. Die Vorlagen lädt der Browser von imgflip, und ein eingefügter Link holt jede andere von dort dazu. Eigene Bilder und fertige Memes bleiben im Browser. Fünf Looks, jeweils hell und dunkel, und eine schon gesehene Vorlage ist auch offline da.',
+      },
+    },
+  },
+
   // --- Private: shown to everyone, usable by invited people only. -------------------------
   // Not on the landing, so the texts restate the README.
   {
