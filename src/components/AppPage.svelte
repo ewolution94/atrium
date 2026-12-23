@@ -22,13 +22,15 @@
     if (event instanceof MouseEvent && (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)) return;
     event?.preventDefault();
     const icons = prefs.layout === 'icons';
+    // Read now: once the route has changed there's no current app, and this prop is null.
+    const { slug } = app;
     morph(
       icons ? icon : stage,
       () => {
         go(null);
         scrollTo(0, wallPosition());
       },
-      () => document.querySelector(icons ? `.app[href="/${app.slug}"] .ico` : `.tile[data-slug="${app.slug}"]`),
+      () => document.querySelector(icons ? `.app[href="/${slug}"] .ico` : `.tile[data-slug="${slug}"]`),
     );
   }
 

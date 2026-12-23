@@ -43,7 +43,14 @@ export const MANIFEST = {
   app: 'atrium',
   version: 1,
   // The words for update notices, one draft per release note (tests/notices.test.mjs).
-  notices: [],
+  notices: [
+    {
+      note: 'Going back to all apps, an app’s page shrinks back into its tile again.',
+      title: { en: 'Back into its tile', de: 'Zurück in die Kachel' },
+      body: { de: 'Auf dem Weg zurück zu allen Apps schrumpft die Seite einer App wieder in ihre Kachel.' },
+      href: '/',
+    },
+  ],
   settings: {
     wall: {
       type: 'layout',
