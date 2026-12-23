@@ -600,6 +600,7 @@ export const APPS = [
     host: 'mememaker.ewolution.cloud',
     pulse: 'mememaker',
     repo: 'https://github.com/ewolution94/mememaker',
+    writeup: '/mememaker/',
     stack: 'Svelte · Node',
     since: 2026,
     text: {
