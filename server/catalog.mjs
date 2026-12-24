@@ -497,11 +497,11 @@ export const APPS = [
     text: {
       en: {
         line: 'Everyday tools for photos, PDFs, text, numbers, time, sound and video that run on your device, so nothing you put in leaves it.',
-        desc: 'Sixty-three tools, from Shrink a photo and Sign a PDF to Remove background, Text from a photo, a teleprompter, a flip clock and a spirit level, plus eighteen for developers behind a switch, each filed under an article number whose hundreds are its kind: F-102 is a photo tool, F-602 one for numbers and time. Drop, paste or pick something anywhere, and the tools that take it come first, each with its reason; a result goes on into the next tool with the file already in. It all runs in the browser, down to the models that cut out a photo’s subject and read its text, and the page may only talk to its own address, so a photo, a PDF, a video or a text never leaves the device.',
+        desc: 'Sixty-five tools, from Shrink a photo and Sign a PDF to Remove background, Text from a photo, a teleprompter, a flip clock and a spirit level, plus eighteen for developers behind a switch, each filed under an article number whose hundreds are its kind: F-102 is a photo tool, F-602 one for numbers and time. Drop, paste or pick something anywhere, and the tools that take it come first, each with its reason; a result goes on into the next tool with the file already in. It all runs in the browser, down to the models that cut out a photo’s subject and read its text, and the page may only talk to its own address, so a photo, a PDF, a video or a text never leaves the device.',
       },
       de: {
         line: 'Werkzeuge für jeden Tag, für Fotos, PDFs, Text, Zahlen, Zeit, Ton und Video, die auf dem eigenen Gerät laufen, sodass nichts, was man hineingibt, es verlässt.',
-        desc: 'Dreiundsechzig Werkzeuge, von „Foto verkleinern“ und „PDF unterschreiben“ bis „Hintergrund entfernen“, „Text aus einem Foto“, einem Teleprompter, einer Fallblattuhr und einer Wasserwaage, dazu achtzehn für Entwickler hinter einem Schalter, jedes unter einer Artikelnummer abgelegt, deren Hunderter seine Art sind: F-102 ist ein Foto-Werkzeug, F-602 eins für Zahlen und Zeit. Etwas irgendwo ablegen, einfügen oder auswählen, und die Werkzeuge, die es nehmen, kommen zuerst, jedes mit seinem Grund; ein Ergebnis geht mit der Datei schon darin ins nächste Werkzeug weiter. Alles läuft im Browser, bis zu den Modellen, die das Motiv eines Fotos freistellen und seinen Text lesen, und die Seite darf nur mit ihrer eigenen Adresse sprechen, so verlässt ein Foto, ein PDF, ein Video oder ein Text nie das Gerät.',
+        desc: 'Fünfundsechzig Werkzeuge, von „Foto verkleinern“ und „PDF unterschreiben“ bis „Hintergrund entfernen“, „Text aus einem Foto“, einem Teleprompter, einer Fallblattuhr und einer Wasserwaage, dazu achtzehn für Entwickler hinter einem Schalter, jedes unter einer Artikelnummer abgelegt, deren Hunderter seine Art sind: F-102 ist ein Foto-Werkzeug, F-602 eins für Zahlen und Zeit. Etwas irgendwo ablegen, einfügen oder auswählen, und die Werkzeuge, die es nehmen, kommen zuerst, jedes mit seinem Grund; ein Ergebnis geht mit der Datei schon darin ins nächste Werkzeug weiter. Alles läuft im Browser, bis zu den Modellen, die das Motiv eines Fotos freistellen und seinen Text lesen, und die Seite darf nur mit ihrer eigenen Adresse sprechen, so verlässt ein Foto, ein PDF, ein Video oder ein Text nie das Gerät.',
       },
     },
   },
@@ -628,11 +628,11 @@ export const APPS = [
     text: {
       en: {
         line: 'How these projects looked on their way to today: real old versions on a ruler of dates.',
-        desc: 'Drag the ruler and an app goes back in time, from the version online today to the first one that ran. Stop between two dates and the old screen and the new one share the picture, with the edge between them under your finger. The versions aren’t mock-ups: each one was rebuilt from its Git history, started and photographed, on a desktop and on a phone. It begins with Planum, ewolution.cloud, Clinch and Axioma.',
+        desc: 'Drag the ruler and an app goes back in time, from the version online today to the first one that ran. Stop between two dates and the old screen and the new one share the picture, with the edge between them under your finger. The versions aren’t mock-ups: each one was rebuilt from its Git history, started and photographed, on a desktop and on a phone. Nine apps are in it so far.',
       },
       de: {
         line: 'Wie diese Projekte auf dem Weg bis heute aussahen: echte alte Versionen auf einem Lineal aus Datumsangaben.',
-        desc: 'Am Lineal ziehen, und eine App geht zurück in der Zeit, von der Version, die heute online ist, bis zur ersten, die lief. Zwischen zwei Daten teilen sich der alte und der neue Bildschirm das Bild, mit der Kante dazwischen direkt unter dem Finger. Die Versionen sind keine Nachbauten: Jede wurde aus der Git-Geschichte neu gebaut, gestartet und fotografiert, am Desktop und auf dem Handy. Den Anfang machen Planum, ewolution.cloud, Clinch und Axioma.',
+        desc: 'Am Lineal ziehen, und eine App geht zurück in der Zeit, von der Version, die heute online ist, bis zur ersten, die lief. Zwischen zwei Daten teilen sich der alte und der neue Bildschirm das Bild, mit der Kante dazwischen direkt unter dem Finger. Die Versionen sind keine Nachbauten: Jede wurde aus der Git-Geschichte neu gebaut, gestartet und fotografiert, am Desktop und auf dem Handy. Neun Apps sind bisher dabei.',
       },
     },
   },
