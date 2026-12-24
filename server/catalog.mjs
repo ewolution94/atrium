@@ -622,6 +622,7 @@ export const APPS = [
     host: 'rewind.ewolution.cloud',
     pulse: 'rewind',
     repo: 'https://github.com/ewolution94/rewind',
+    writeup: '/rewind/',
     stack: 'Svelte · Node',
     since: 2026,
     text: {
