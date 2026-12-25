@@ -13,7 +13,9 @@
     return { x: 100 + Math.cos(a) * r, y: 100 + Math.sin(a) * r, r: 2 + 3.4 * (1 - r / 70) + (i % 3) * 0.5, k: i % 3 };
   });
 
-  let photoFailed = $state(false);
+  // Which picture didn't come: tomorrow's dish has another one.
+  let failed = $state<string | null>(null);
+  const photo = $derived(tile?.dish.photo && tile.dish.photo !== failed ? tile.dish.photo : null);
   const day = $derived(!tile ? '' : tile.today ? t('today') : weekday(tile.date));
   const hours = $derived(tile?.hours.length ? tile.hours.map(([a, b]) => `${a}–${b}`).join(', ') : tile ? t('closed') : '');
   const diet = $derived(tile?.dish.diet === 'vegan' ? t('vegan') : tile?.dish.diet === 'vegetarian' ? t('vegetarian') : null);
@@ -28,12 +30,12 @@
     <svg viewBox="0 0 200 200">
       <circle class="rim" cx="100" cy="100" r="92" />
       <circle class="base" cx="100" cy="100" r="74" />
-      {#if !tile?.dish.photo || photoFailed}
+      {#if !photo}
         {#each FOOD as f, i (i)}<circle class="f{f.k}" cx={f.x} cy={f.y} r={f.r} />{/each}
       {/if}
     </svg>
-    {#if tile?.dish.photo && !photoFailed}
-      <img src={tile.dish.photo} alt="" loading="lazy" decoding="async" onerror={() => (photoFailed = true)} />
+    {#if photo}
+      <img src={photo} alt="" loading="lazy" decoding="async" onerror={() => (failed = photo)} />
     {/if}
   </div>
   <div class="info">
@@ -150,6 +152,14 @@
     }
     .dish {
       font-size: 15px;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    .awake .plate {
+      width: 120px;
+    }
+    .awake .dish {
+      font-size: 18px;
     }
   }
 </style>

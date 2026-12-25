@@ -51,6 +51,11 @@ async function precacheShell() {
   const named = [...html.matchAll(/["'(](\/[A-Za-z0-9._/-]+\.(?:js|css|svg|png|webmanifest))["')]/g)]
     .map((m) => m[1])
     .filter((href) => !href.startsWith('/splash/'));
+  // The apps' icons, which only the list names: its public part, as the page keeps it.
+  const list = await fetch('/api/apps', { cache: 'no-store', credentials: 'omit' })
+    .then((r) => r.json())
+    .catch(() => null);
+  for (const app of list?.apps ?? []) named.push(`/apps/${app.slug}.svg`);
   const assets = await caches.open(ASSETS);
   await Promise.all(
     [...new Set(named)].map(async (href) => {

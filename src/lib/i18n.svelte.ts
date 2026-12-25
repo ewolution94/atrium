@@ -187,6 +187,13 @@ function format(lang: Lang, options: Intl.DateTimeFormatOptions) {
 /** 17:31, in Berlin time (where the apps and their canteen live). */
 export const clock = (ms: number) => format(i18n.lang, { hour: '2-digit', minute: '2-digit' }).format(ms);
 
+/** 17:31 for today, "23 Dec, 17:31" for another day. */
+export const moment = (ms: number) => {
+  const day = { day: 'numeric', month: 'short' } as const;
+  const same = format(i18n.lang, day).format(ms) === format(i18n.lang, day).format(Date.now());
+  return same ? clock(ms) : `${format(i18n.lang, day).format(ms)}, ${clock(ms)}`;
+};
+
 /** "Mon" / "Mo" for a YYYY-MM-DD date. */
 export const weekday = (date: string) => format(i18n.lang, { weekday: 'short' }).format(new Date(`${date}T12:00:00Z`)).replace(/\.$/, '');
 

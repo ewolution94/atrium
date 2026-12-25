@@ -303,16 +303,19 @@ export function createSources({ upstreams, cantinaOutlet = 4, fetch: fetcher = g
       const current = (await cantina.get({ wait: 0 }))?.value;
       if (!current || String(current.dish.id) !== String(dishId) || !current.dish.photo) return null;
       if (photo.path === current.dish.photo) return photo;
-      let res;
       try {
-        res = await fetcher(url('cantina', current.dish.photo), { signal: AbortSignal.timeout(timeout) });
+        // The whole picture within the time, on our own clock: one that breaks off is no picture.
+        const got = await withDeadline(timeout, async (signal) => {
+          const res = await fetcher(url('cantina', current.dish.photo), { signal });
+          const type = res.headers.get('content-type') ?? '';
+          if (!res.ok || !/^image\/(jpeg|png|webp)$/.test(type)) return null;
+          return { path: current.dish.photo, body: Buffer.from(await res.arrayBuffer()), type };
+        });
+        if (got) photo = got;
+        return got;
       } catch {
         return null;
       }
-      const type = res.headers.get('content-type') ?? '';
-      if (!res.ok || !/^image\/(jpeg|png|webp)$/.test(type)) return null;
-      photo = { path: current.dish.photo, body: Buffer.from(await res.arrayBuffer()), type };
-      return photo;
     },
   };
 }

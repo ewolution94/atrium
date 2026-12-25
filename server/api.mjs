@@ -8,7 +8,7 @@
 //   GET /login, /logout           the optional owner sign-in (auth.mjs)
 
 import { visibleApps } from './catalog.mjs';
-import { createSources } from './sources.mjs';
+import { berlinDate, createSources } from './sources.mjs';
 import { createAuth } from './auth.mjs';
 import { createWall } from './wall.mjs';
 
@@ -64,7 +64,8 @@ export function createApi(config, deps = {}) {
     if (slug === 'cantina' && cantina?.value) {
       const { dish, ...rest } = cantina.value;
       const photo = dish.photo ? `/api/cantina/photo?d=${encodeURIComponent(dish.id)}` : null;
-      return { ...rest, dish: { ...dish, photo }, stale: cantina.stale };
+      // Today by now, not by when the menu was read: past midnight, or with Cantina down, it's another day's.
+      return { ...rest, today: rest.date === berlinDate(now()), dish: { ...dish, photo }, stale: cantina.stale };
     }
     if (slug === 'pulse' && pulse) {
       // One tick per day for all the apps together: the worst any of them had.

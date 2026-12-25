@@ -79,6 +79,8 @@ export type WallLayout = {
 
 export type Doc = {
   generatedAt: number;
+  /** Only in the copy kept on the device: when it came, by the device's clock. */
+  at?: number;
   login: boolean;
   viewer: { email: string } | null;
   status: { overall: ServiceState; checkedAt: number | null };

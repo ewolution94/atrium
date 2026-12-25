@@ -91,6 +91,9 @@ npm run check      # svelte-check
 npm run build && npm start   # the production server on :8080 (or --port 5401)
 ```
 
+The browser tests are `tests/e2e/app.mjs`, run with Folio's runner before a push (local only, with
+stand-ins for the apps the tiles read): `node folio/e2e/run.mjs atrium` from `development/`.
+
 Locally the API reads the apps' public hostnames. On the managed Mac, Node may need
 `NODE_USE_SYSTEM_CA=1` for those (`learnings/local-machine.md`); the `atrium-dev` and
 `atrium-prod` entries in `development/.claude/launch.json` set it.

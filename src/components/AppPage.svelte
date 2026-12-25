@@ -1,7 +1,7 @@
 <script lang="ts">
   // An app's own page (/clinch): its tile grown into a stage, what it is, how it's doing, and the
   // way in. A page rather than an overlay, so it scrolls, shares and goes Back like any page.
-  import { onMount } from 'svelte';
+  import { flushSync, onMount } from 'svelte';
   import { go, wallPosition } from '../lib/route.svelte';
   import { i18n, t } from '../lib/i18n.svelte';
   import { morph } from '../lib/transition';
@@ -28,6 +28,8 @@
       icons ? icon : stage,
       () => {
         go(null);
+        // The wall first: this page may be too short to scroll that far.
+        flushSync();
         scrollTo(0, wallPosition());
       },
       () => document.querySelector(icons ? `.app[href="/${slug}"] .ico` : `.tile[data-slug="${slug}"]`),
@@ -36,7 +38,9 @@
 
   onMount(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) back();
+      // Settings' dialog is inside Folio's sheet, where querySelector doesn't look.
+      const open = document.querySelector('dialog[open]') || document.querySelector('ewo-sheet')?.open;
+      if (event.key === 'Escape' && !open) back();
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);

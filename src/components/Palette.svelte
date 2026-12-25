@@ -43,16 +43,27 @@
     }
   }
 
+  /** The keyboard's pick stays in sight in a list longer than the screen. */
+  async function step(by: number) {
+    selected = (selected + by + shown.length) % Math.max(1, shown.length);
+    await tick();
+    dialog.querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
+  }
+
   function onKey(event: KeyboardEvent) {
-    if (event.key === 'ArrowDown') selected = (selected + 1) % Math.max(1, shown.length);
-    else if (event.key === 'ArrowUp') selected = (selected - 1 + shown.length) % Math.max(1, shown.length);
-    else if (event.key === 'Enter') run(selected, event.shiftKey);
+    if (event.isComposing) return;
+    if (event.key === 'ArrowDown') void step(1);
+    else if (event.key === 'ArrowUp') void step(-1);
+    // Held, it would open the search again from its button, and the app once more.
+    else if (event.key === 'Enter') event.repeat || run(selected, event.shiftKey);
     else return;
     event.preventDefault();
   }
 
   onMount(() => {
     const onGlobal = (event: KeyboardEvent) => {
+      // Held, Enter would press whatever has the focus next: the search button again, a link once more.
+      if (event.key === 'Enter' && event.repeat) return event.preventDefault();
       const typing = (event.target as HTMLElement)?.closest?.('input, textarea, [contenteditable]');
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
@@ -107,7 +118,7 @@
           aria-selected={i === selected}
           class:sel={i === selected}
           onclick={() => run(i)}
-          onpointermove={() => (selected = i)}
+          onpointermove={(e) => (e.movementX || e.movementY) && (selected = i)}
         >
           <img src="/apps/{app.slug}.svg" alt="" width="30" height="30" />
           <b>{app.name}</b>

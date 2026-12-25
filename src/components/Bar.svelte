@@ -19,8 +19,10 @@
   function home(event: MouseEvent) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
-    if (route.slug) go(null);
-    else scrollTo({ top: 0, behavior: 'smooth' });
+    if (route.slug) {
+      go(null);
+      scrollTo(0, 0);
+    } else scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
@@ -138,6 +140,19 @@
     }
     .label,
     kbd {
+      display: none;
+    }
+  }
+  /* The narrowest phones: the switch and its words need the room more than the name's second half. */
+  @media (max-width: 359px) {
+    .bar,
+    .tools {
+      gap: 6px;
+    }
+    .search {
+      flex: none;
+    }
+    .bar:has(ewo-segmented) :is(.slash, .apps) {
       display: none;
     }
   }

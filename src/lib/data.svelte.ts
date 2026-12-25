@@ -14,13 +14,22 @@ const KEY = 'atrium:last';
 export const draftId = new URLSearchParams(location.search).get('draft');
 const EVERY = draftId === null ? 60_000 : 3_000;
 const SOURCE = draftId === null ? '/api/apps' : `/api/apps?draft=${encodeURIComponent(draftId)}`;
+/** A request that takes longer has got lost (a phone that slept): the next one asks anew. */
+const PATIENCE = 20_000;
 /** Older than this, the data on screen is "last known" rather than current. */
 const FRESH = 3 * 60_000;
 
+/** The kept copy, if it's one this page can show: every app with its words, the status, the wall. */
 function restore(): Doc | null {
   try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Doc) : null;
+    const doc = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Doc | null;
+    const whole =
+      typeof doc?.generatedAt === 'number' &&
+      typeof doc.status?.overall === 'string' &&
+      Array.isArray(doc.apps) &&
+      doc.apps.every((a) => typeof a?.slug === 'string' && typeof a.name === 'string' && typeof a.host === 'string' && a.text?.en && a.text.de) &&
+      (!doc.wall || (doc.wall.wide && doc.wall.mid && doc.wall.narrow?.heights));
+    return whole ? doc : null;
   } catch {
     return null;
   }
@@ -29,16 +38,18 @@ function restore(): Doc | null {
 /** The public part only: the owner's apps and email stay off the disk. */
 function keep(doc: Doc) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...doc, viewer: null, apps: doc.apps.filter((a) => a.audience === 'public'), wall: publicOnly(doc.wall) }));
+    localStorage.setItem(KEY, JSON.stringify({ ...doc, at: data.at, viewer: null, apps: doc.apps.filter((a) => a.audience === 'public'), wall: publicOnly(doc.wall) }));
   } catch {
     // full or blocked: the next visit just starts empty
   }
 }
 
-export const data = $state({ doc: draftId === null ? restore() : null, now: Date.now() });
+const kept = draftId === null ? restore() : null;
+/** `at`: when the document came, by this device's clock, which may be minutes off the server's. */
+export const data = $state({ doc: kept, at: kept?.at ?? kept?.generatedAt ?? 0, now: Date.now() });
 
 /** True once what's on screen is too old to call current. */
-export const isStale = () => !data.doc || data.now - data.doc.generatedAt > FRESH;
+export const isStale = () => !data.doc || Math.abs(data.now - data.at) > FRESH;
 
 let timer = 0;
 let inflight: Promise<void> | null = null;
@@ -46,10 +57,11 @@ let inflight: Promise<void> | null = null;
 export function refresh(): Promise<void> {
   inflight ??= (async () => {
     try {
-      const res = await fetch(SOURCE, { cache: 'no-store', credentials: 'same-origin' });
+      const res = await fetch(SOURCE, { cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(PATIENCE) });
       if (!res.ok) return;
       const doc = (await res.json()) as Doc;
       data.doc = doc;
+      data.at = data.now = Date.now();
       if (draftId === null) keep(doc);
     } catch {
       // offline: keep showing what we have

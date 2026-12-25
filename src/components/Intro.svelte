@@ -1,6 +1,6 @@
 <script lang="ts">
   import { data, isStale } from '../lib/data.svelte';
-  import { clock, t } from '../lib/i18n.svelte';
+  import { clock, moment, t } from '../lib/i18n.svelte';
   import type { App } from '../lib/types';
 
   let { apps }: { apps: App[] } = $props();
@@ -28,7 +28,7 @@
     <p class="facts">
       <span><i class="dot" data-state={summary.state}></i><b>{summary.text}</b></span>
       {#if isStale()}
-        <span>{t('lastKnown', { time: clock(data.doc.generatedAt) })}</span>
+        <span>{t('lastKnown', { time: moment(data.doc.generatedAt) })}</span>
       {:else if checked}
         <span>{t('checked', { time: clock(checked) })}</span>
       {/if}

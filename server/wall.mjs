@@ -45,6 +45,18 @@ export const MANIFEST = {
   // The words for update notices, one draft per release note (tests/notices.test.mjs).
   notices: [
     {
+      note: 'All apps takes you back to the spot on the wall you came from.',
+      title: { en: 'Back where you were', de: 'Zurück an deine Stelle' },
+      body: { de: '„Alle Apps“ bringt dich wieder an die Stelle der Wand, von der du gekommen bist.' },
+      href: '/',
+    },
+    {
+      note: 'In the search, the arrow keys keep the picked app in view.',
+      title: { en: 'Search by keyboard', de: 'Suche mit der Tastatur' },
+      body: { de: 'In der Suche bleibt die App, die du mit den Pfeiltasten wählst, immer im Bild.' },
+      href: '/',
+    },
+    {
       note: 'Going back to all apps, an app’s page shrinks back into its tile again.',
       title: { en: 'Back into its tile', de: 'Zurück in die Kachel' },
       body: { de: 'Auf dem Weg zurück zu allen Apps schrumpft die Seite einer App wieder in ihre Kachel.' },
