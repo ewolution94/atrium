@@ -628,11 +628,11 @@ export const APPS = [
     text: {
       en: {
         line: 'How these projects looked on their way to today: real old versions on a ruler of dates.',
-        desc: 'Drag the ruler and an app goes back in time, from the version online today to the first one that ran. Stop between two dates and the old screen and the new one share the picture, with the edge between them under your finger. The versions aren’t mock-ups: each one was rebuilt from its Git history, started and photographed, on a desktop and on a phone. Nine apps are in it so far.',
+        desc: 'Drag the ruler and an app goes back in time, from the version online today to the first one that ran. Stop between two dates and the old screen and the new one share the picture, with the edge between them under your finger. The versions aren’t mock-ups: each one was rebuilt from its Git history, started and photographed, on a desktop and on a phone. Twenty-four apps are in it so far.',
       },
       de: {
         line: 'Wie diese Projekte auf dem Weg bis heute aussahen: echte alte Versionen auf einem Lineal aus Datumsangaben.',
-        desc: 'Am Lineal ziehen, und eine App geht zurück in der Zeit, von der Version, die heute online ist, bis zur ersten, die lief. Zwischen zwei Daten teilen sich der alte und der neue Bildschirm das Bild, mit der Kante dazwischen direkt unter dem Finger. Die Versionen sind keine Nachbauten: Jede wurde aus der Git-Geschichte neu gebaut, gestartet und fotografiert, am Desktop und auf dem Handy. Neun Apps sind bisher dabei.',
+        desc: 'Am Lineal ziehen, und eine App geht zurück in der Zeit, von der Version, die heute online ist, bis zur ersten, die lief. Zwischen zwei Daten teilen sich der alte und der neue Bildschirm das Bild, mit der Kante dazwischen direkt unter dem Finger. Die Versionen sind keine Nachbauten: Jede wurde aus der Git-Geschichte neu gebaut, gestartet und fotografiert, am Desktop und auf dem Handy. Vierundzwanzig Apps sind bisher dabei.',
       },
     },
   },
