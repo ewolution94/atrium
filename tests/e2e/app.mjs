@@ -59,6 +59,7 @@ export default {
       ATRIUM_SESSION_SECRET: SECRET,
     }),
   },
+  align: ['.bar', 'main'],
   pages: [
     { name: 'wall', path: '/', ready: '.tile[data-slug="clinch"], .app[href="/clinch"]' },
     { name: 'app', path: '/clinch', ready: '[data-stage]' },
