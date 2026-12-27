@@ -729,6 +729,28 @@ export const APPS = [
     },
   },
 
+  {
+    slug: 'haeusle',
+    name: 'Häusle',
+    audience: 'private',
+    host: 'haeusle.ewolution.cloud',
+    pulse: 'haeusle',
+    repo: 'https://github.com/ewolution94/haeusle',
+    writeup: null,
+    stack: 'Svelte · three.js · Node',
+    since: 2026,
+    text: {
+      en: {
+        line: 'The regular duties around the house, in a little 3D house that shows them.',
+        desc: 'A terraced house that opens its front like a doll’s house. When a duty comes up, the house shows it: the panes fog up when it’s time to air, the nappy bin starts to smell, the lorry comes for the bins. Tap the thing and it gets done. The duties, their days and times are up to you, reminders go into the phone’s calendar, and everything is kept on the device: no account, nothing sent.',
+      },
+      de: {
+        line: 'Die regelmäßigen Aufgaben im Haus, in einem kleinen 3D-Haus, das sie zeigt.',
+        desc: 'Ein Reihenhaus, das seine Front öffnet wie ein Puppenhaus. Steht etwas an, zeigt es das Haus: Die Scheiben beschlagen, wenn gelüftet werden muss, der Windeleimer fängt an zu riechen, die Müllabfuhr kommt. Antippen, und es wird erledigt. Aufgaben, Tage und Zeiten bestimmst du, erinnert wird über den Kalender des Handys, und alles bleibt auf dem Gerät: kein Konto, nichts wird verschickt.',
+      },
+    },
+  },
+
   // --- Only for the owner, once sign-in is set up (auth.mjs). ------------------------------
   {
     slug: 'census',

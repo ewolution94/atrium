@@ -111,6 +111,11 @@
   --ewo-accent: light-dark(#b24a00, #ffa14d);
   --ewo-accent-2: light-dark(#2f5fb3, #8fb1f2);
 }
+[data-ewo-project='haeusle'] {
+  /* Folio's --ewo-project-haeusle pair: the front's orange, with the blue of its door and the sky beside it. */
+  --ewo-accent: light-dark(#b4430a, #ffa468);
+  --ewo-accent-2: light-dark(#1c5fa8, #7fc4ff);
+}
 [data-ewo-project='continuum'] {
   /* Folio's --ewo-project-continuum pair: the marquee's amber over a night cinema, and the blue of a screen in the dark. */
   --ewo-accent: light-dark(#9c4f12, #f4a259);
