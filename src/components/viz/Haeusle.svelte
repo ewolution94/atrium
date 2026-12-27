@@ -1,59 +1,59 @@
 <script lang="ts">
-  // Häusle's street: a row of terraced houses, the orange one in the middle the one that opens. Hovering
-  // swings its front apart like the app does, the rooms behind it light up and a duty waits in each; the
-  // neighbours' windows light outward from it. The app's page plays that once on arrival. Drawn, not data:
-  // the duties never leave the device they're kept on. Only transforms and opacity move.
+  // Häusle's street: blocks of four white terraced houses under flat roofs, ours the end of the middle one.
+  // Hovering swings its front over the neighbour's like the app does, the rooms behind it show with a duty
+  // in each, and the other houses' windows light outward from it. The app's page plays that once on arrival.
+  // Drawn, not data: the duties never leave the device they're kept on. Only transforms and opacity move.
   let { awake = false }: { awake?: boolean } = $props();
 
-  // Units: every house is 44 wide and stands on the street at H; ours is wider and taller.
+  // Units: a house is 40 wide and 76 high, an end wall 14, and all stand on the street at H.
   const H = 92;
-  const SIDE = 8;
-  // The neighbours' eaves and roofs, by their distance from ours, left and right.
-  const eaves = [44, 50, 40, 47, 42, 51, 45, 48];
-  const houses = [
-    ...eaves.map((e, i) => ({ e, rank: SIDE - i, gable: i % 3 === 0 })),
-    ...eaves.map((e, i) => ({ e: eaves[(i + 3) % SIDE], rank: i + 1, gable: i % 3 === 1 })),
-  ];
-  const span = (max: number) => 64 + 44 * 2 * max;
+  const TOP = 18;
+  const DOORS = ['#2f6f8f', '#5b7f5a', '#b5533c', '#d9a62e'];
+  const floors = [0, 1, 2].map((k) => TOP + 7 + k * 24);
 </script>
 
 <div class="viz" class:awake aria-hidden="true">
-  <div class="street" style:--s17={span(8)} style:--s11={span(5)} style:--s7={span(3)} style:--s5={span(2)}>
-    {#each houses.slice(0, SIDE) as h, i (i)}{@render house(h, i)}{/each}
-    <svg class="ours" viewBox="0 0 64 {H}">
-      <path class="stone" d="M46 6h7v18h-7Z" />
-      <!-- The rooms, and what waits in them: the bed under the open window, the cot, the bin, the washing. -->
-      <path class="room a" d="M5 38h27v26H5Z" /><path class="room b" d="M32 38h27v26H32Z" />
-      <path class="room c" d="M5 64h27v28H5Z" /><path class="room d" d="M32 64h27v28H32Z" />
-      <path class="line" d="M5 64H59M32 38V92" />
-      <path class="thing" d="M9 56h18v8H9ZM9 52h5v4H9ZM38 54h14v10H38ZM13 80h9v12H13ZM12 77h11v2H12ZM38 78h14v14H38Z" />
-      <circle class="drum" cx="45" cy="85" r="4" />
-      <g class="leaf l">
-        <path class="front" d="M5 38h27v54H5Z" />
-        <path class="pane" d="M11 44h14v13H11ZM11 70h14v12H11Z" />
+  <div class="street">
+    <svg class="block far" viewBox="0 0 174 {H}">{@render row(4, 4)}{@render end(160)}</svg>
+    <svg class="block" viewBox="0 0 174 {H}">
+      {@render row(3, 1)}
+      <path class="room a" d="M120 18H160V42H120Z" /><path class="room b" d="M120 42H160V66H120Z" /><path class="room c" d="M120 66H160V92H120Z" />
+      <path class="line" d="M120 42H160M120 66H160" />
+      <path class="bed" d="M124 34h17v7h-17Z" /><path class="thing" d="M146 52h11v13h-11Z" /><path class="sofa" d="M124 82h18v9h-18Z" />
+      <circle class="drum" cx="151.5" cy="59" r="3.2" />
+      <g class="leaf">
+        <path class="wall" d="M120 18H160V92H120Z" />
+        {#each floors as y, k (k)}
+          <rect class="lit" x="125" {y} width="12" height="12" />
+          {#if k < 2}<rect class="lit" x="143" {y} width="12" height="12" />{/if}
+        {/each}
+        <path class="door" d="M144 73h10v19h-10Z" /><path class="edge" d="M141 71h16v2h-16Z" />
       </g>
-      <g class="leaf r">
-        <path class="front" d="M32 38h27v54H32Z" />
-        <path class="pane" d="M39 44h14v13H39Z" /><path class="door" d="M40 69h12v23H40Z" />
-      </g>
-      <path class="roof" d="M32 9L62 38H2Z" />
-      <circle class="pane" cx="32" cy="27" r="5" />
+      {@render end(160)}
+      <path class="flue" d="M130 8h5v9h-5Z" />
     </svg>
-    {#each houses.slice(SIDE) as h, i (i)}{@render house(h, i + 5)}{/each}
+    <svg class="block far" viewBox="0 0 174 {H}">{@render row(4, 5)}{@render end(160)}</svg>
   </div>
 </div>
 
-{#snippet house(h: { e: number; rank: number; gable: boolean }, seed: number)}
-  <svg class="next r{h.rank}" viewBox="0 0 44 {H}">
-    <path class="side" d="M0 {h.e}H44V{H}H0Z" />
-    <path class="tiles" d={h.gable ? `M22 ${h.e - 20}L44 ${h.e}H0Z` : `M5 ${h.e - 13}H39L44 ${h.e}H0Z`} />
-    {#each [0, 1, 2, 3] as w (w)}
-      {@const x = w % 2 ? 26 : 8}
-      {@const y = h.e + 7 + (w > 1 ? 20 : 0)}
-      <rect class="win" {x} {y} width="10" height="11" />
-      <rect class="lamp" class:later={(seed + w * 3) % 4 !== 0} style:--d="{350 + h.rank * 90 + w * 50}ms" {x} {y} width="10" height="11" />
+{#snippet row(count: number, seed: number)}
+  <path class="side" d="M0 {TOP}H{count * 40}V{H}H0Z" />
+  {#each Array.from({ length: count }, (_, i) => i) as i (i)}
+    {#each [0, 1, 2, 3, 4] as w (w)}
+      {@const x = i * 40 + (w % 2 ? 23 : 5)}
+      {@const y = floors[w >> 1]}
+      <rect class="win" {x} {y} width="12" height="12" />
+      <rect class="lamp" class:later={(seed + i * 5 + w * 3) % 4 !== 0} style:--d="{350 + (seed > 3 ? 500 : 0) + (count - i) * 90 + w * 45}ms" {x} {y} width="12" height="12" />
     {/each}
-  </svg>
+    <rect x={i * 40 + 24} y="73" width="10" height="19" fill={DOORS[(i + seed) % 4]} />
+    {#if i}<path class="joint" d="M{i * 40} {TOP}V{H}" />{/if}
+  {/each}
+  <path class="edge" d="M-1 15H161V19H-1Z" />
+{/snippet}
+{#snippet end(x: number)}
+  <path class="shade" d="M{x} {TOP}L{x + 14} {TOP + 4}V{H - 2}L{x} {H}Z" />
+  {#each floors as y (y)}<path class="lit" d="M{x + 4} {y + 2}l6 1.7v11l-6 -0.7Z" />{/each}
+  <path class="edge" d="M{x} 15L{x + 15} 19V23L{x} 19Z" />
 {/snippet}
 
 <style>
@@ -68,93 +68,77 @@
     padding: 8px 20px 0;
     container-type: size;
   }
-  /* Seventeen houses on a wide wall, fewer where the tile is narrower. --u is one unit: as large as the
+  /* Three blocks on a wide wall, only ours where the tile is narrow. --u is one unit: as large as the
      tile's height (the street, 92 units) and width both allow. */
   .street {
-    --span: var(--s17);
-    --u: min(1.9px, calc(100cqh / 94), calc((100cqw - 40px) / var(--span)));
+    --u: min(1.9px, calc(100cqh / 94), calc((100cqw - 40px) / 580));
     flex: 1;
     display: flex;
     align-items: flex-end;
     justify-content: space-evenly;
     border-bottom: 1.5px solid var(--ewo-line-strong);
   }
-  @container (max-width: 1100px) {
-    .street {
-      --span: var(--s11);
-    }
-    .r6,
-    .r7,
-    .r8 {
-      display: none;
-    }
-  }
   @container (max-width: 640px) {
     .street {
-      --span: var(--s7);
+      --u: min(1.9px, calc(100cqh / 94), calc((100cqw - 40px) / 176));
     }
-    .r4,
-    .r5 {
-      display: none;
-    }
-  }
-  @container (max-width: 420px) {
-    .street {
-      --span: var(--s5);
-    }
-    .r3 {
+    .far {
       display: none;
     }
   }
   svg {
     flex: none;
+    width: calc(174 * var(--u));
     height: calc(92 * var(--u));
     overflow: visible;
   }
-  .ours {
-    width: calc(64 * var(--u));
-  }
-  .next {
-    width: calc(44 * var(--u));
-  }
-  /* The neighbours stay pale, so ours stands out in both themes. */
+  /* White, as the houses are; in the dark a dusk grey, so the lit windows stand out. */
   .side {
-    fill: color-mix(in oklab, var(--ewo-accent) 26%, var(--ewo-panel));
+    fill: light-dark(#eceef0, #454b57);
   }
-  .tiles {
-    fill: color-mix(in oklab, var(--ewo-accent) 46%, var(--ewo-panel));
+  .wall {
+    fill: light-dark(#ffffff, #c9ced8);
+    stroke: light-dark(#cfd6de, transparent);
+    stroke-width: 0.8;
+  }
+  .shade {
+    fill: light-dark(#cdd8e2, #343a46);
+  }
+  .joint {
+    stroke: light-dark(#c6cdd5, #343a46);
+    stroke-width: 1;
+  }
+  .edge {
+    fill: light-dark(#46506a, #7d879c);
+  }
+  .flue {
+    fill: #9aa5b3;
   }
   .win {
-    fill: color-mix(in oklab, var(--ewo-panel) 80%, var(--ewo-accent));
+    fill: light-dark(#9fb6d0, #2a303c);
   }
   .lamp,
-  .pane {
+  .lit {
     fill: var(--lamp);
   }
-  .front {
+  .door {
     fill: #ff8a3d;
   }
-  .roof {
-    fill: #d0452f;
-  }
-  .stone {
-    fill: #a8604c;
-  }
-  .door,
-  .drum {
-    fill: #2456a6;
+  .drum,
+  .bed {
+    fill: #2f86d8;
   }
   .a {
-    fill: #a08cf0;
+    fill: #f6b79c;
   }
   .b {
-    fill: #ffd76a;
+    fill: #a08cf0;
   }
   .c {
     fill: #7fcfc0;
   }
-  .d {
-    fill: #2fa79b;
+  .sofa {
+    fill: #e9566a;
   }
   .thing {
     fill: #fff4e2;
@@ -169,19 +153,14 @@
   }
   .leaf {
     transform-box: view-box;
-  }
-  .l {
-    transform-origin: 5px 0;
-  }
-  .r {
-    transform-origin: 59px 0;
+    transform-origin: 120px 0;
   }
 
   /* Transitions live in the hover rules only, so leaving is instant (Tile.svelte). */
   :global(.tile:hover) .leaf,
   .awake .leaf {
-    transform: scaleX(0.1);
-    transition: transform 0.55s cubic-bezier(0.45, 0, 0.25, 1);
+    transform: scaleX(-0.94);
+    transition: transform 0.7s cubic-bezier(0.45, 0, 0.25, 1);
   }
   :global(.tile:hover) .later,
   .awake .later {
